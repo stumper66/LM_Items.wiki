@@ -14,6 +14,11 @@ NOTE: LevelledMobs v3.5.0 b632 or newer is required.
 [EcoItems](https://www.spigotmc.org/resources/ecoitems-%E2%AD%95-create-custom-items-and-recipes-%E2%9C%85-premade-items-%E2%9C%A8-effects-fuels-textures.94601/) <br>
 [Reforges](https://www.spigotmc.org/resources/reforges-%E2%AD%95-create-custom-reforges-%E2%9C%85-item-modfiers-%E2%9C%A8-reforge-stones-gui-npc-support.95273/) <br>
 [Talismans](https://www.spigotmc.org/resources/talismans-%E2%AD%95-create-custom-talismans-%E2%9C%85-powerful-passive-effects-%E2%9C%A8-levels-and-crafting.87377/) <br>
+[ItemsAdder](https://www.spigotmc.org/resources/%E2%9C%A8itemsadder%E2%AD%90emotes-mobs-items-armors-hud-gui-emojis-blocks-wings-hats-liquids.73355/) <br>
+[CustomItems](https://polymart.org/resource/custom-items.1) <br>
+[MagicHealth](https://www.spigotmc.org/resources/magichealth.97199/) <br>
+[CustomCrafting](https://www.spigotmc.org/resources/customcrafting-advanced-custom-recipe-plugin-1-16-1-19-free.55883/) <br>
+[ExcellentCrates](https://www.spigotmc.org/resources/excellentcrates-advanced-custom-crates.48732/) <br>
 
 ## How to use custom items in LevelledMobs with LM Items:
 In customdrops.yml, you'll reference any item with the syntax: "- PluginName:ItemName:"
@@ -29,14 +34,15 @@ There are two additional fields available. Not all plugins will utilize them:
 **external-amount**: internally sets the amount of the item.
 **type:** the type of the item. Currently only used by MMOItems.
 
-Example:
+Example below. Note that for many plugins the names and types are case-sensitive.
 
 ```
 all_hostile_mobs:
-  - MMOItems:MyCoolSword:
+  - MMOItems:LONG_SWORD:
       chance: 1.0
-      type: sword
-      external-amount: 2.0
+      type: SWORD
+      extras:
+        ItemLevel: '%mob-lvl%' # uses the mob's level
 
 ```
 
