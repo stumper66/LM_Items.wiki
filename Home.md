@@ -24,7 +24,7 @@ NOTE: LevelledMobs v3.5.0 b632 or newer is required.
 In customdrops.yml, you'll reference any item with the syntax: "- PluginName:ItemName:"
 
 For example:
-```
+```yml
 all_hostile_mobs:
   - ExecutableItems:SomeCoolItem:
       chance: 1.0
@@ -36,7 +36,7 @@ There are two additional fields available. Not all plugins will utilize them:
 
 Example below. Note that for many plugins the names and types are case-sensitive.
 
-```
+```yml
 all_hostile_mobs:
   - MMOItems:LONG_SWORD:
       chance: 1.0
@@ -44,6 +44,23 @@ all_hostile_mobs:
       extras:
         ItemLevel: '%mob-lvl%' # uses the mob's level
 
+```
+
+## Multiple Item Support
+This is a new feature as of 1.3.0. Currently only supported with MMOItems.
+Also required is LevelledMobs 3.15 b824 or newer.
+Instead of specifying a singular item you can return an entire number of items of the same type.
+For example you can return all types of sword and one of them will be randomly chosen:
+```yml
+  - MMOItems:-: # item type must be -
+      chance: 1
+      type: SWORD
+      # optional fields below
+      min-items: 2
+      max-items: 4
+      # the lists support wildcards ( * )
+      allowed-list: [] 
+      excluded-list: []
 ```
 
 **Would you like to see a specific plugin made compatible?** <br>
