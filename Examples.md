@@ -120,7 +120,8 @@ MMOItems has the most feature support in LM Items. It is the only plugin to supp
 The `type` attribute is required for all items unless using multiple items.
 Optional attributes: `ItemLevel`
 ```yml
-MMOItems:SILVER_LEAF:
+ALL_HOSTILE_MOBS:
+  - MMOItems:SILVER_LEAF:
       type: 'ALCHEMY'  # must match name of one the files in the `items` directory and is usually in all caps.
       chance: 0.2
       amount: 1.0
@@ -129,7 +130,8 @@ MMOItems:SILVER_LEAF:
 
 Example of using multiple items:
 ```yml
-MMOItems:-: # note the item id must be `-`
+ALL_HOSTILE_MOBS:
+  - MMOItems:-: # note the item id must be `-`
       type: 'SWORD'  # get all sword types
       chance: 0.2
       amount: 1.0
