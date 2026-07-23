@@ -118,7 +118,7 @@ ALL_HOSTILE_MOBS:
 
 MMOItems has the most feature support in LM Items. It is the only plugin to support multiple items.
 The `type` attribute is required for all items unless using multiple items.
-Optional attributes: `ItemLevel`
+Optional attributes: `ItemLevel`, `ItemTier`
 ```yml
 ALL_HOSTILE_MOBS:
   - MMOItems:SILVER_LEAF:
@@ -126,6 +126,18 @@ ALL_HOSTILE_MOBS:
       chance: 0.2
       amount: 1.0
       equipped: 0
+```
+
+```yml
+ALL_HOSTILE_MOBS:
+  - MMOItems:SILVER_LEAF:
+      type: 'ALCHEMY'  # must match name of one the files in the `items` directory and is usually in all caps.
+      chance: 0.2
+      amount: 1.0
+      equipped: 0
+      extras:
+        ItemLevel: 3
+        ItemTier: 'Some_Tier'
 ```
 
 Example of using multiple items:
